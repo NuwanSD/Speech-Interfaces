@@ -1,0 +1,8 @@
+docker run -d \
+  --name mysql-db \
+  -e MYSQL_ROOT_PASSWORD=123 \
+  -p 3306:3306 \
+  mysql:8.4
+
+
+  mysql -h 127.0.0.1 -u root -p

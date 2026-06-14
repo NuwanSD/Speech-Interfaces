@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String         @id @default(uuid())
+  email     String         @unique
+  name      String?
+  createdAt DateTime       @default(now())
+  moodLogs  MoodLog[]
+  journals  JournalEntry[]
+}
+
+model MoodLog {
+  id        String   @id @default(uuid())
+  userId    String
+  moodScore Int      // 1-5
+  moodLabel String
+  emoji     String
+  date      DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model JournalEntry {
+  id      String   @id @default(uuid())
+  userId  String
+  content String   @db.Text
+  date    DateTime @default(now())
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
